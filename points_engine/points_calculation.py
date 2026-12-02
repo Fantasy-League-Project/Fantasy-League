@@ -31,7 +31,7 @@ def calculate_points(stats):
 # 2. Add player statistics for a particular round
 def add_round_stats(round_no, player_id, stats):
     round_no = int(round_no)
-    player_id = int(player_id)
+    player_id = str(player_id).strip().upper()
 
     ROUND_STATS.setdefault(round_no, {})[player_id] = dict(stats)
 
@@ -54,12 +54,12 @@ def get_round_points(round_no):
 
 # 5. Get points of a particular player in a particular round
 def get_player_round_points(round_no, player_id):
-    return ROUND_POINTS.get(int(round_no), {}).get(int(player_id), 0)
+    return ROUND_POINTS.get(int(round_no), {}).get(str(player_id).strip().upper(), 0)
 
 
 # 6. Get total points of a player across all rounds
 def get_player_total_points(player_id):
-    player_id = int(player_id)
+    player_id = str(player_id).strip().upper()
 
     total = 0
 

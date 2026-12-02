@@ -4,9 +4,6 @@ from player_catalog.player_catalog import (
     get_player_by_id,
     get_active_players
 )
-print(players)
-print(users)
-print(get_player_by_id(1))
 TEAM_SIZE = 5
 
 
@@ -93,6 +90,10 @@ def display_team(user_id):
 
 
 if __name__ == "__main__":
+    
+    print(players)
+    print(users)
+    print(get_player_by_id(1))
 
     print(select_team("U001", ["P001", "P002", "P010"]))
 
