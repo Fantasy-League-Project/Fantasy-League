@@ -5,6 +5,12 @@ scoring_rules = {
     "total_rounds": 5,
     "scoring_method": "Random"
 }
+player_scoring_weights = {
+    "runs": 1,
+    "wickets": 25,
+    "catches": 10,
+    "run_outs": 15
+}
 players = {
     "P001": {
         "name": "Virat Kohli",

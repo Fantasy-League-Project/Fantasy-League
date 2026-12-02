@@ -1,13 +1,20 @@
-from player_catalog.player_catalog import (players, users, get_player_by_id)
-
-TEAM_SIZE = 3
+from player_catalog.player_catalog import (
+    players,
+    users,
+    get_player_by_id,
+    get_active_players
+)
+print(players)
+print(users)
+print(get_player_by_id(1))
+TEAM_SIZE = 5
 
 
 def validate_team(selected_player_ids):
 
-    # Check exactly 3 players
+    # Check exactly 5 players
     if len(selected_player_ids) != TEAM_SIZE:
-        return False, "You must select exactly 3 players."
+        return False, "You must select exactly 5 players."
 
     # Check duplicate selections
     if len(selected_player_ids) != len(set(selected_player_ids)):
@@ -46,7 +53,7 @@ def select_team(user_id, selected_player_ids):
     # Store team
     users[user_id]["selected_players"] = list(selected_player_ids)
 
-    return True, "Fantasy team selected successfully!"
+    return True, "Fantasy team selected successfully!\n"
 
 
 def get_user_team(user_id):
@@ -81,7 +88,7 @@ def display_team(user_id):
             print(
                 f"{player_id:<8} "
                 f"{player['name']:<23} "
-                f"{player['role']}"
+                f"{player['role']:<16}"
             )
 
 
